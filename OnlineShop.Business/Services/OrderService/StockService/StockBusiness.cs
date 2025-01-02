@@ -24,6 +24,23 @@ public class StockBusiness
         return true;
     }
 
+    public List<Stock> GetConfirmStock<T>(IList<T>items,Func<T,int>Quantity,Func<T,Stock?> Stock)
+    {
+        var ListStock = new List<Stock>();
+        foreach (var item in items)
+        {
+            var stock = Stock(item);
+            if (stock != null)
+            {
+                if (IsAvailable(stock, Quantity(item)))
+                {
+                    ListStock.Add(stock);
+                }
+            }
+        }
+
+        return ListStock;
+    }
 
     public bool IsAvailable(Stock? stock, int Count)
     {

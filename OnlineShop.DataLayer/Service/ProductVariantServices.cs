@@ -45,11 +45,13 @@ public class ProductVariantServices:IProductVariantRepository
 
     public IQueryable<Product_Variant> Where(Expression<Func<Product_Variant, bool>> predicate)
     {
-        return _db.Product_Varients.Where(predicate);
+        return _db.Product_Varients.Where(predicate)
+            .Include(c=>c.Product)
+            .Include(c => c.Stock);
     }
 
     public async Task<Product_Variant?> Find(Expression<Func<Product_Variant, bool>> predicate)
     {
-        return await _db.Product_Varients.FirstOrDefaultAsync(predicate);
+        return await _db.Product_Varients.Include(c => c.Product).Include(c => c.Stock).FirstOrDefaultAsync(predicate);
     }
 }

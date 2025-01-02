@@ -257,7 +257,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Addresses", (string)null);
+                    b.ToTable("Addresses");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Cart_items", b =>
@@ -268,7 +268,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.Property<string>("CartId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
@@ -279,9 +279,11 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CartId");
+
                     b.HasIndex("VariantId");
 
-                    b.ToTable("CartItems", (string)null);
+                    b.ToTable("CartItems");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Carts", b =>
@@ -291,10 +293,6 @@ namespace OnlineShop.DataLayer.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("AddressId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("CartId")
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("CreateAt")
@@ -308,11 +306,9 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("AddressId");
 
-                    b.HasIndex("CartId");
-
                     b.HasIndex("UserId");
 
-                    b.ToTable("Carts", (string)null);
+                    b.ToTable("Carts");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Category", b =>
@@ -333,7 +329,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("Parent_Id");
 
-                    b.ToTable("Categories", (string)null);
+                    b.ToTable("Categories");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Order", b =>
@@ -374,7 +370,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Orders", (string)null);
+                    b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Order_Items", b =>
@@ -409,7 +405,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("VariantId");
 
-                    b.ToTable("OrderItems", (string)null);
+                    b.ToTable("OrderItems");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Product", b =>
@@ -452,7 +448,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Products", (string)null);
+                    b.ToTable("Products");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.ProductImages", b =>
@@ -473,7 +469,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("ProductVariantId");
 
-                    b.ToTable("ProductImages", (string)null);
+                    b.ToTable("ProductImages");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Product_Variant", b =>
@@ -503,7 +499,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("StockId");
 
-                    b.ToTable("Product_Varients", (string)null);
+                    b.ToTable("Product_Varients");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Stock", b =>
@@ -517,7 +513,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Stocks", (string)null);
+                    b.ToTable("Stocks");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Transactions", b =>
@@ -564,7 +560,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("UserWalletId");
 
-                    b.ToTable("Transactions", (string)null);
+                    b.ToTable("Transactions");
                 });
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.UserWallet", b =>
@@ -587,7 +583,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserWallets", (string)null);
+                    b.ToTable("UserWallets");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -654,11 +650,19 @@ namespace OnlineShop.DataLayer.Migrations
 
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Cart_items", b =>
                 {
+                    b.HasOne("OnlineShop.DataLayer.Model.Carts", "Carts")
+                        .WithMany()
+                        .HasForeignKey("CartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("OnlineShop.DataLayer.Model.Product_Variant", "ProductVariant")
                         .WithMany()
                         .HasForeignKey("VariantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Carts");
 
                     b.Navigation("ProductVariant");
                 });
@@ -667,13 +671,7 @@ namespace OnlineShop.DataLayer.Migrations
                 {
                     b.HasOne("OnlineShop.DataLayer.Model.Address", "Address")
                         .WithMany()
-                        .HasForeignKey("AddressId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OnlineShop.DataLayer.Model.Cart_items", null)
-                        .WithMany("Carts")
-                        .HasForeignKey("CartId");
+                        .HasForeignKey("AddressId");
 
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
                         .WithMany()
@@ -806,11 +804,6 @@ namespace OnlineShop.DataLayer.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
-                });
-
-            modelBuilder.Entity("OnlineShop.DataLayer.Model.Cart_items", b =>
-                {
-                    b.Navigation("Carts");
                 });
 #pragma warning restore 612, 618
         }

@@ -22,8 +22,8 @@ namespace OnlineShop.DataLayer.Model
         public string UserId { get; set; }
         [ValidateNever]
         [ForeignKey("AddressId")]
-        public Address Address { get; set; }
-        public string AddressId { get; set; }
+        public Address? Address { get; set; }
+        public string? AddressId { get; set; }
         public DateTime CreateAt { get; set; }
     }
 }

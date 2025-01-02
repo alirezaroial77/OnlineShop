@@ -30,6 +30,7 @@
     <Folder Include="Areas\Api\Admin\" />
     <Folder Include="Areas\Api\Main\" />
     <Folder Include="Areas\Customer\" />
+    <Folder Include="DTO\Cart\" />
     <Folder Include="Identity\" />
   </ItemGroup>
 

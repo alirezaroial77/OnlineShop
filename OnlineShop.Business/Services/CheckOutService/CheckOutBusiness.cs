@@ -83,6 +83,11 @@ public class CheckoutBusiness
             };
         }
 
+        var GetStock = productservice.GetConfirmStock(request.OrderItems,
+            item=>item.Quantity,
+            item=>item.ProductVariant.Stock
+        );
+
         TransactionBusiness transactionService = new TransactionBusiness();
         OrderBusiness orderService = new OrderBusiness();
 
@@ -94,7 +99,8 @@ public class CheckoutBusiness
             Status = true,
             Transaction =GetTransactionConfirm,
             Order = GetOrderConfirm.Order,
-            OrderItems = GetOrderConfirm.OrderItems
+            OrderItems = GetOrderConfirm.OrderItems,
+            Stock = GetStock
         };
 
         return response;

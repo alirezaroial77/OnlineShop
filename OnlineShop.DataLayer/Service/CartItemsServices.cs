@@ -35,7 +35,11 @@ public class CartItemsServices : ICartItemsRepository
 
     public IQueryable<Cart_items> Where(Expression<Func<Cart_items, bool>> predicate)
     {
-        return _db.CartItems.Where(predicate);
+        return _db.CartItems.Where(predicate)
+                .Include(c=>c.ProductVariant)
+                .ThenInclude(c=>c.Product)
+                .Include(c=>c.ProductVariant.Stock)
+            ;
 
     }
 

@@ -35,14 +35,15 @@ public class CartBusiness
         response = new();
 
         response.Status = true;
-        response.CartItems.Add(new Cart_items()
+        response.CartItem = new Cart_items()
         {
             CartId = request.cart.Id,
             ProductVariant = request.ProductVariant,
             VariantId = request.ProductVariant.Id,
             Carts = request.cart,
             Quantity = request.Quantity
-        });
+        };
+
         response.Cart = request.cart;
 
         return response;
@@ -76,14 +77,12 @@ public class CartBusiness
         response.Status = true;
         response.CartItem = new Cart_items()
         {
-            CartId = request.cart.Id,
+            Id = request.CartItems.Id,
+            CartId = request.cartId,
             ProductVariant = request.CartItems.ProductVariant,
             VariantId = request.CartItems.ProductVariant.Id,
-            Carts = request.cart,
             Quantity = request.CartItems.Quantity + request.Quantity
         };
-
-        response.Cart = request.cart;
 
         return response;
     }
@@ -92,17 +91,32 @@ public class CartBusiness
     {
         RemoveCartItemResponse response = new();
 
-        if (request.CartItem.Quantity - request.Quantity <= 0)
+        var GetCartItem = request.CartItem.Find(c => c.VariantId == request.VarientId);
+
+        if (GetCartItem == null)
         {
-            response.Status = true;
-            response.CartItem = null;
+            response.Status = false;
+            response.Response = "Item Not Found.";
             return response;
         }
 
-        request.CartItem.Quantity -= request.Quantity;
+        GetCartItem.Quantity -= request.Quantity;
+
+        if (GetCartItem.Quantity <= 0)
+        {
+            request.CartItem.Remove(GetCartItem);
+
+            if (request.CartItem.Count <= 0)
+            {
+                response.Status = true;
+                response.CartItems = null;
+
+                return response;
+            }
+        }
 
         response.Status = true;
-        response.CartItem = request.CartItem;
+        response.CartItems = request.CartItem;
         
 
         return response;
