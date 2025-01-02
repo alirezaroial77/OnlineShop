@@ -1,0 +1,12 @@
+D:\E\myproj\OnlineShop\OnlineShop.Utility\bin\Debug\net7.0\OnlineShop.Utility.deps.json
+D:\E\myproj\OnlineShop\OnlineShop.Utility\bin\Debug\net7.0\OnlineShop.Utility.dll
+D:\E\myproj\OnlineShop\OnlineShop.Utility\bin\Debug\net7.0\OnlineShop.Utility.pdb
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\OnlineShop.Utility.csproj.AssemblyReference.cache
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\OnlineShop.Utility.GeneratedMSBuildEditorConfig.editorconfig
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\OnlineShop.Utility.AssemblyInfoInputs.cache
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\OnlineShop.Utility.AssemblyInfo.cs
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\OnlineShop.Utility.csproj.CoreCompileInputs.cache
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\OnlineShop.Utility.dll
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\refint\OnlineShop.Utility.dll
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\OnlineShop.Utility.pdb
+D:\E\myproj\OnlineShop\OnlineShop.Utility\obj\Debug\net7.0\ref\OnlineShop.Utility.dll

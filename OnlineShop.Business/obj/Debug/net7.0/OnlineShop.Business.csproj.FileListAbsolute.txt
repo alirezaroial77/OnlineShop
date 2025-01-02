@@ -1,0 +1,17 @@
+D:\E\myproj\OnlineShop\OnlineShop.Business\bin\Debug\net7.0\OnlineShop.Business.deps.json
+D:\E\myproj\OnlineShop\OnlineShop.Business\bin\Debug\net7.0\OnlineShop.Business.dll
+D:\E\myproj\OnlineShop\OnlineShop.Business\bin\Debug\net7.0\OnlineShop.Business.pdb
+D:\E\myproj\OnlineShop\OnlineShop.Business\bin\Debug\net7.0\OnlineShop.DataLayer.dll
+D:\E\myproj\OnlineShop\OnlineShop.Business\bin\Debug\net7.0\OnlineShop.Utility.dll
+D:\E\myproj\OnlineShop\OnlineShop.Business\bin\Debug\net7.0\OnlineShop.DataLayer.pdb
+D:\E\myproj\OnlineShop\OnlineShop.Business\bin\Debug\net7.0\OnlineShop.Utility.pdb
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\OnlineShop.Business.csproj.AssemblyReference.cache
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\OnlineShop.Business.GeneratedMSBuildEditorConfig.editorconfig
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\OnlineShop.Business.AssemblyInfoInputs.cache
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\OnlineShop.Business.AssemblyInfo.cs
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\OnlineShop.Business.csproj.CoreCompileInputs.cache
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\OnlineShop.Business.csproj.CopyComplete
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\OnlineShop.Business.dll
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\refint\OnlineShop.Business.dll
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\OnlineShop.Business.pdb
+D:\E\myproj\OnlineShop\OnlineShop.Business\obj\Debug\net7.0\ref\OnlineShop.Business.dll

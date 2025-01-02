@@ -1,0 +1,14 @@
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\bin\Debug\net7.0\OnlineShop.DataLayer.deps.json
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\bin\Debug\net7.0\OnlineShop.DataLayer.runtimeconfig.json
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\bin\Debug\net7.0\OnlineShop.DataLayer.dll
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\bin\Debug\net7.0\OnlineShop.DataLayer.pdb
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\OnlineShop.DataLayer.csproj.AssemblyReference.cache
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\OnlineShop.DataLayer.GeneratedMSBuildEditorConfig.editorconfig
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\OnlineShop.DataLayer.AssemblyInfoInputs.cache
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\OnlineShop.DataLayer.AssemblyInfo.cs
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\OnlineShop.DataLayer.csproj.CoreCompileInputs.cache
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\OnlineShop.DataLayer.dll
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\refint\OnlineShop.DataLayer.dll
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\OnlineShop.DataLayer.pdb
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\OnlineShop.DataLayer.genruntimeconfig.cache
+D:\E\myproj\OnlineShop\OnlineShop.DataLayer\obj\Debug\net7.0\ref\OnlineShop.DataLayer.dll

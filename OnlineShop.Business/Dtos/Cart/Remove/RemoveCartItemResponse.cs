@@ -1,0 +1,11 @@
+﻿using OnlineShop.DataLayer.Model;
+
+namespace OnlineShop.Business.Dtos.Cart.Remove;
+
+public class RemoveCartItemResponse
+{
+    public Cart_items? CartItem { get; set; }
+    public bool Status { get; set; }
+    public string Response { get; set; }
+
+}
