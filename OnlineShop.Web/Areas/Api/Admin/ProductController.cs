@@ -5,7 +5,7 @@ using OnlineShop.DataLayer.Model;
 using OnlineShop.DataLayer.Repository;
 using OnlineShop.Utility.Roles;
 
-namespace OnlineShop.Web.Areas.Admin
+namespace OnlineShop.Web.Areas.Api.Admin
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -13,18 +13,12 @@ namespace OnlineShop.Web.Areas.Admin
     public class ProductController : ControllerBase
     {
         private readonly UserManager<IdentityUser> _userManager;
-        private readonly IAddressRepository _addressRepository;
-        private readonly ICartsRepository _carts;
-        private readonly ICartItemsRepository _cartItems;
         private readonly IProductRepository _productRepository;
         private readonly IProductVariantRepository _productVariantRepository;
 
-        public ProductController(UserManager<IdentityUser> userManager, IAddressRepository addressRepository, ICartsRepository carts, ICartItemsRepository cartItems, IProductRepository productRepository, IProductVariantRepository productVariantRepository)
+        public ProductController(UserManager<IdentityUser> userManager, IProductRepository productRepository, IProductVariantRepository productVariantRepository)
         {
             _userManager = userManager;
-            _addressRepository = addressRepository;
-            _carts = carts;
-            _cartItems = cartItems;
             _productRepository = productRepository;
             _productVariantRepository = productVariantRepository;
         }
@@ -52,7 +46,7 @@ namespace OnlineShop.Web.Areas.Admin
                 return Unauthorized();
             }
 
-            var getProduct =await _productRepository.Find(c => c.Id == ProductId);
+            var getProduct = await _productRepository.Find(c => c.Id == ProductId);
 
             return Ok(getProduct);
 
@@ -72,31 +66,6 @@ namespace OnlineShop.Web.Areas.Admin
             }
 
             await _productRepository.Add(product);
-
-            return Ok();
-        }
-
-        [HttpPut("UpdateVariant")]
-        public async Task<IActionResult> UpdateVariant(Product_Variant? productVariant)
-        {
-            if (productVariant == null)
-            {
-                return BadRequest();
-            }
-            var getUser = await _userManager.GetUserAsync(User);
-            if (getUser == null)
-            {
-                return Unauthorized();
-            }
-
-            var getProduct = await _productVariantRepository.Any(c => c.Id == productVariant.Id);
-            
-            if (!getProduct)
-            {
-                return NotFound();
-            }
-
-            await _productVariantRepository.Edit(productVariant);
 
             return Ok();
         }
@@ -146,10 +115,35 @@ namespace OnlineShop.Web.Areas.Admin
             return Ok();
         }
 
+        [HttpPut("UpdateVariant")]
+        public async Task<IActionResult> UpdateVariant(Product_Variant? productVariant)
+        {
+            if (productVariant == null)
+            {
+                return BadRequest();
+            }
+            var getUser = await _userManager.GetUserAsync(User);
+            if (getUser == null)
+            {
+                return Unauthorized();
+            }
+
+            var getProduct = await _productVariantRepository.Any(c => c.Id == productVariant.Id);
+
+            if (!getProduct)
+            {
+                return NotFound();
+            }
+
+            await _productVariantRepository.Edit(productVariant);
+
+            return Ok();
+        }
+
         [HttpDelete("RemoveProduct")]
         public async Task<IActionResult> RemoveProduct(string? ProductId)
         {
-            if (String.IsNullOrEmpty(ProductId))
+            if (string.IsNullOrEmpty(ProductId))
             {
                 return BadRequest();
             }
@@ -161,7 +155,7 @@ namespace OnlineShop.Web.Areas.Admin
                 return Unauthorized();
             }
 
-            var getProduct =await _productRepository.Find(c => c.Id == ProductId);
+            var getProduct = await _productRepository.Find(c => c.Id == ProductId);
 
             if (getProduct == null)
             {
@@ -175,7 +169,7 @@ namespace OnlineShop.Web.Areas.Admin
         [HttpDelete("RemoveProductVariant")]
         public async Task<IActionResult> RemoveProductVariant(string? RemoveProductVariantId)
         {
-            if (String.IsNullOrEmpty(RemoveProductVariantId))
+            if (string.IsNullOrEmpty(RemoveProductVariantId))
             {
                 return BadRequest();
             }

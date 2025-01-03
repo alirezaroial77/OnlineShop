@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        /* Ensure the sidebar takes up the full height */
+        .sidebar {
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        /* Main content area */
+        #page-content-wrapper {
+            margin-left: 250px;
+            transition: margin-left 0.3s ease;
+            padding-top: 20px;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            padding: 0.5rem 1rem;
+            background-color: #f8f9fa;
+        }
+
+        .sidebar-heading {
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 15px;
+            background-color: #343a40;
+            color: white;
+        }
+
+        .sidebar .list-group-item {
+            background-color: #343a40;
+            color: white;
+        }
+
+            .sidebar .list-group-item:hover {
+                background-color: #495057;
+            }
+
+        .sidebar .dropdown-menu {
+            background-color: #343a40;
+        }
+
+        .sidebar .dropdown-item {
+            background-color: #343a40;
+            color: white;
+        }
+
+            .sidebar .dropdown-item:hover {
+                background-color: #495057;
+            }
+
+        /* Toggled class */
+        #wrapper.toggled #page-content-wrapper {
+            margin-left: 0;
+        }
+
+        #wrapper.toggled .sidebar {
+            width: 0;
+        }
+    </style>
+</head>
+<body id="page-top">
+
+    <!-- Sidebar -->
+    <div id="wrapper">
+        <div class="d-flex" id="sidebar-wrapper">
+            <div class="bg-dark text-white sidebar">
+                <div class="sidebar-heading">Admin Panel</div>
+                <div class="list-group list-group-flush">
+                    <!-- Orders Section -->
+                    <a asp-controller="Admin" asp-action="Orders" class="list-group-item list-group-item-action">
+                        <i class="fas fa-box"></i> Orders
+                    </a>
+                    <!-- Transactions Section -->
+                    <a asp-controller="Admin" asp-action="Transactions" class="list-group-item list-group-item-action">
+                        <i class="fas fa-credit-card"></i> Transactions
+                    </a>
+                    <!-- Products Section (Collapsible) -->
+                    <div class="dropdown">
+                        <a class="list-group-item list-group-item-action dropdown-toggle"
+                           href="#" role="button" id="productsDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-cogs"></i> Products
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+                            <li><a class="dropdown-item" asp-controller="Admin" asp-action="Products">Products</a></li>
+                            <li><a class="dropdown-item" asp-controller="Admin" asp-action="Categories">Categories</a></li>
+                            <li><a class="dropdown-item" asp-controller="Admin" asp-action="Stock">Stock</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <button class="btn btn-link" id="menu-toggle"><i class="fas fa-bars"></i></button>
+                <span class="navbar-brand">Admin Panel</span>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="container-fluid">
+                <h1 class="mt-4">Dashboard</h1>
+                <!-- Content will be injected here -->
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Toggle Sidebar -->
+    <script>
+        document.getElementById("menu-toggle").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("wrapper").classList.toggle("toggled");
+        });
+    </script>
+
+    <!-- Section for page-specific scripts -->
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

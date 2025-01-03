@@ -1,0 +1,183 @@
+﻿@{
+    ViewData["Title"] = "Product";
+}
+<div class="container mt-4">
+    <h1>Product Management</h1>
+    <!-- Button to open Add Product Modal -->
+    <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addProductModal">
+        Add Product
+    </button>
+
+    <!-- Modal for Adding Product -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addProductModalLabel">Add Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProductForm">
+                        <!-- Product Details -->
+                        <div class="mb-3">
+                            <label for="productName" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="productName" name="productName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="productDescription" name="productDescription" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productPrice" class="form-label">Price</label>
+                            <input type="number" class="form-control" id="productPrice" name="productPrice" required>
+                        </div>
+
+                        <!-- Variants Table -->
+                        <h5>Variants</h5>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Price Adjustment</th>
+                                    <th>Images</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="variantTable">
+                                <!-- Dynamically Added Rows -->
+                            </tbody>
+                        </table>
+                        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#addVariantModal">
+                            Add Variant
+                        </button>
+
+                        <!-- Stock Section -->
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" id="enableStock">
+                            <label class="form-check-label" for="enableStock">Enable Stock</label>
+                        </div>
+                        <div id="stockSection" class="mt-3" style="display: none;">
+                            <label for="stockQuantity" class="form-label">Stock Quantity</label>
+                            <input type="number" class="form-control" id="stockQuantity" name="stockQuantity">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" form="addProductForm">Save Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding Variant -->
+    <div class="modal fade" id="addVariantModal" tabindex="-1" aria-labelledby="addVariantModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addVariantModalLabel">Add Variant</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addVariantForm">
+                        <div class="mb-3">
+                            <label for="variantName" class="form-label">Variant Name</label>
+                            <input type="text" class="form-control" id="variantName" name="variantName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="variantPrice" class="form-label">Price Adjustment</label>
+                            <input type="number" class="form-control" id="variantPrice" name="variantPrice">
+                        </div>
+                        <div class="mb-3">
+                            <label for="variantImages" class="form-label">Images (URLs)</label>
+                            <textarea class="form-control" id="variantImages" name="variantImages" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary" form="addVariantForm">Add Variant</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+    {
+    <script>
+        // Toggle Stock Section
+        document.getElementById('enableStock').addEventListener('change',
+            function () {
+                const stockSection = document.getElementById('stockSection');
+                stockSection.style.display = this.checked ? 'block' : 'none';
+            });
+
+        // Add Product via AJAX
+        document.getElementById('addProductForm').addEventListener('submit',
+            function (e) {
+                e.preventDefault();
+
+                const productName = document.getElementById('productName').value;
+                const productDescription = document.getElementById('productDescription').value;
+                const productPrice = document.getElementById('productPrice').value;
+                const enableStock = document.getElementById('enableStock').checked;
+                const stockQuantity = enableStock ? document.getElementById('stockQuantity').value : null;
+
+                const variants = [];
+                document.querySelectorAll('#variantTable tr').forEach(row => {
+                    const name = row.cells[0].innerText;
+                    const price = row.cells[1].innerText;
+                    const images = row.cells[2].innerText;
+                    variants.push({ name, price, images });
+                });
+
+                const data = {
+                    productName,
+                    productDescription,
+                    productPrice,
+                    enableStock,
+                    stockQuantity,
+                    variants
+                };
+
+                fetch('/api/Admin/Product/AddProduct',
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    })
+                    .then(response => response.json())
+                    .then(result => {
+                        if (result.success) {
+                            alert('Product added successfully!');
+                            location.reload();
+                        } else {
+                            alert('Error: ' + result.message);
+                        }
+                    })
+                    .catch(err => console.error('Error:', err));
+            });
+
+        // Add Variant to Table
+        document.getElementById('addVariantForm').addEventListener('submit',
+            function (e) {
+                e.preventDefault();
+                const name = document.getElementById('variantName').value;
+                const price = document.getElementById('variantPrice').value;
+                const images = document.getElementById('variantImages').value;
+
+                const row = `
+                        <tr>
+                            <td>${name}</td>
+                            <td>${price}</td>
+                            <td>${images}</td>
+                            <td><button class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">Remove</button></td>
+                        </tr>`;
+                document.getElementById('variantTable').insertAdjacentHTML('beforeend', row);
+
+                document.getElementById('addVariantForm').reset();
+                bootstrap.Modal.getInstance(document.getElementById('addVariantModal')).hide();
+            });
+    </script>
+}

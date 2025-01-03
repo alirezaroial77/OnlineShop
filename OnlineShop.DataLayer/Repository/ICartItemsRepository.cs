@@ -11,4 +11,5 @@ public interface ICartItemsRepository
     public IQueryable<Cart_items> Where(Expression<Func<Cart_items, bool>> predicate);
     public Task<Cart_items?> Find(Expression<Func<Cart_items, bool>> predicate);
     public Task<bool> Any(Expression<Func<Cart_items, bool>> predicate);
+    public Task<decimal> Sum(Expression<Func<Cart_items, decimal>> predicate);
 }

@@ -12,7 +12,7 @@ namespace OnlineShop.Web.Areas.Api.Customer
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = Roles.User)]
+    [Authorize]
     public class AddressController : ControllerBase
     {
         private readonly ILogger<AddressController> _logger;

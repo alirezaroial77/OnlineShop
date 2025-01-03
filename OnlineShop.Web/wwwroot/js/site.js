@@ -1,4 +1,23 @@
-﻿// Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿function getCart() {
+    $.ajax({
+        url: "/api/Cart/GetCartCount",
+        method: "GET",
+        success: function (response) {
+            console.log("Cart Count:", response);
 
-// Write your JavaScript code.
+            // بررسی اینکه response یک عدد معتبر است
+            if (typeof response === "number" && !isNaN(response)) {
+                $(".badge").text(response); // به‌روزرسانی نشان تعداد سبد خرید
+            } else {
+                console.error("Invalid response format. Expected a number:", response);
+            }
+        },
+        error: function (xhr) {
+            if (xhr.status === 401) {
+                window.location.href = "/Account/Login"; // هدایت به صفحه ورود
+            } else {
+                console.error("Error fetching cart count:", xhr.responseText);
+            }
+        }
+    });
+}

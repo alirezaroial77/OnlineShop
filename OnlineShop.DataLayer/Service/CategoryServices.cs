@@ -10,9 +10,14 @@ namespace OnlineShop.DataLayer.Service;
 public class CategoryServices:ICategoryRepository
 {
     private readonly AppDbContext _db;
+
+    public CategoryServices(AppDbContext db)
+    {
+        _db = db;
+    }
     public IEnumerable<Category> GetAll()
     {
-        return _db.Categories;
+        return _db.Categories.Include(c=>c.Parent);
     }
 
     public IEnumerable<CategoryNamesDTO> GetCategoryNames()

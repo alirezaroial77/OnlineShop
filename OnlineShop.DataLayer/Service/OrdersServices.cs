@@ -17,7 +17,7 @@ public class OrdersServices:IOrderRepository
 
     public IEnumerable<Order> GetAll()
     {
-        return _db.Orders;
+        return _db.Orders.Include(c => c.OrderItems);
     }
 
     public async Task Add(Order order)

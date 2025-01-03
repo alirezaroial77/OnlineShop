@@ -15,7 +15,7 @@ namespace OnlineShop.Web.Areas.Api.Customer
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = Roles.User)]
+    [Authorize]
     public class CheckoutController : ControllerBase
     {
         private readonly UserManager<IdentityUser> _userManager;

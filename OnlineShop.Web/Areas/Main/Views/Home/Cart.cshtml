@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Cart Page";
+}
+<div class="container mt-5">
+    <h2>Your Shopping Cart</h2>
+    <div id="error-message" class="alert alert-danger d-none"></div>
+    <div id="cart" class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>SKU</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+            </thead>
+            <tbody id="cart-items">
+           
+            </tbody>
+        </table>
+    </div>
+</div>
+@section Scripts
+{
+    <script src="~/js/Main/GetCartItems.js" ></script>
+    <script>
+        $(document).ready(getCart());
+    </script>
+}

@@ -10,14 +10,13 @@ using OnlineShop.DataLayer.Enums;
 using OnlineShop.DataLayer.Model;
 using OnlineShop.DataLayer.Repository;
 using OnlineShop.DataLayer.ViewModels;
-using OnlineShop.Utility.Roles;
 using OnlineShop.Web.DTO.Cart;
 
 namespace OnlineShop.Web.Areas.Api.Customer
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = Roles.User)]
+    [Authorize]
     public class CartController : ControllerBase
     {
         private readonly UserManager<IdentityUser> _userManager;
@@ -39,6 +38,10 @@ namespace OnlineShop.Web.Areas.Api.Customer
         public async Task<IActionResult> GetCart()
         {
             var GetUser = await _userManager.GetUserAsync(User);
+            if (GetUser == null)
+            {
+                return Unauthorized("User is not authenticated.");
+            }
             CartViewDTO dto;
 
             var GetCart = await _carts.Find(c => c.UserId == GetUser.Id);
@@ -47,8 +50,8 @@ namespace OnlineShop.Web.Areas.Api.Customer
             {
                 dto = new CartViewDTO()
                 {
-                    cart = null,
-                    CartItems = null
+                    cart = new(),
+                    CartItems = new(),
                 };
                 return Ok(dto);
             }
@@ -63,7 +66,25 @@ namespace OnlineShop.Web.Areas.Api.Customer
 
             return Ok(dto);
         }
-        [HttpPost("AddCart/")]
+
+        [HttpGet("GetCartCount")]
+        public async Task<IActionResult> GetCartCount()
+        {
+            var getUser = await _userManager.GetUserAsync(User);
+
+            if (getUser == null)
+            {
+                return Unauthorized();
+            }
+
+            var getCart =await _carts.Find(c => c.UserId == getUser.Id);
+
+            decimal getCartItems = await _cartItems.Sum(c => c.Quantity);
+
+            return Ok(getCartItems);
+
+        }
+        [HttpPost("AddCart")]
         public async Task<IActionResult> Add(CartRequest? request)
         {
             if (request == null)
@@ -118,7 +139,6 @@ namespace OnlineShop.Web.Areas.Api.Customer
 
             return Ok();
         }
-
 
         [HttpPut("UpdateCart")]
         public async Task<IActionResult> Update(CartRequest? request)

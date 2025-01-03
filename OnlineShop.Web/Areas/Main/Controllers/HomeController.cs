@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace OnlineShop.Web.Areas.Main.Controllers
 {
@@ -13,6 +14,11 @@ namespace OnlineShop.Web.Areas.Main.Controllers
         }
 
         public IActionResult Index()
+        {
+            return View();
+        }
+        [Authorize]
+        public IActionResult Cart()
         {
             return View();
         }

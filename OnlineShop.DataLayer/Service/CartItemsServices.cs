@@ -38,8 +38,7 @@ public class CartItemsServices : ICartItemsRepository
         return _db.CartItems.Where(predicate)
                 .Include(c=>c.ProductVariant)
                 .ThenInclude(c=>c.Product)
-                .Include(c=>c.ProductVariant.Stock)
-            ;
+                .Include(c=>c.ProductVariant.Stock);
 
     }
 
@@ -51,5 +50,10 @@ public class CartItemsServices : ICartItemsRepository
     public async Task<bool> Any(Expression<Func<Cart_items, bool>> predicate)
     {
         return await _db.CartItems.AnyAsync(predicate);
+    }
+
+    public async Task<decimal> Sum(Expression<Func<Cart_items, decimal>> predicate)
+    {
+        return await _db.CartItems.SumAsync(predicate);
     }
 }

@@ -18,7 +18,7 @@ public class ProductServices:IProductRepository
 
     public IEnumerable<Product> GetAll()
     {
-        return _db.Products.ToList();
+        return _db.Products.Include(c=>c.category).Include(c=>c.ProductVariantList).ThenInclude(c=>c.Stock).Include(c=>c.ProductVariantList).ThenInclude(c => c.ListImages);
     }
 
     public IEnumerable<ProductPresentDTO> GetProductPresent()

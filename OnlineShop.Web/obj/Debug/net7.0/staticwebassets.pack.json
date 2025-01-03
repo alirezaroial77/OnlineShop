@@ -13,6 +13,14 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
+      "Id": "D:\\E\\myproj\\OnlineShop\\OnlineShop.Web\\wwwroot\\js\\Main\\GetCartItems.js",
+      "PackagePath": "staticwebassets\\js\\Main\\GetCartItems.js"
+    },
+    {
+      "Id": "D:\\E\\myproj\\OnlineShop\\OnlineShop.Web\\wwwroot\\js\\Main\\GetProducts.js",
+      "PackagePath": "staticwebassets\\js\\Main\\GetProducts.js"
+    },
+    {
       "Id": "D:\\E\\myproj\\OnlineShop\\OnlineShop.Web\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },

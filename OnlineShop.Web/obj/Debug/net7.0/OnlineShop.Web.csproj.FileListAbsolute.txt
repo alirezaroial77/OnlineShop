@@ -22,7 +22,6 @@ D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\staticwebassets.pack.json
 D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\staticwebassets.build.json
 D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\staticwebassets.development.json
 D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\scopedcss\bundle\OnlineShop.Web.styles.css
-D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\scopedcss\projectbundle\OnlineShop.Web.bundle.scp.css
 D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\OnlineShop.Web.dll
 D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\refint\OnlineShop.Web.dll
 D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\OnlineShop.Web.pdb
@@ -272,11 +271,13 @@ D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Microsoft.EntityFramework
 D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Microsoft.Extensions.DependencyModel.dll
 D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Mono.TextTemplating.dll
 D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\System.CodeDom.dll
-D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\scopedcss\Areas\Main\Views\Shared\_Layout.cshtml.rz.scp.css
 D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\OnlineShop.Utility.dll
 D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\OnlineShop.Utility.pdb
 D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\OnlineShop.Business.dll
 D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\OnlineShop.Business.pdb
-D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Parbad.dll
-D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Parbad.Storage.Abstractions.dll
-D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Parbad.Storage.Cache.dll
+D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Microsoft.AspNetCore.JsonPatch.dll
+D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll
+D:\E\myproj\OnlineShop\OnlineShop.Web\bin\Debug\net7.0\Newtonsoft.Json.Bson.dll
+D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\scopedcss\Areas\Main\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\scopedcss\projectbundle\OnlineShop.Web.bundle.scp.css
+D:\E\myproj\OnlineShop\OnlineShop.Web\obj\Debug\net7.0\scopedcss\Areas\Admin\Views\Shared\_Layout.cshtml.rz.scp.css
