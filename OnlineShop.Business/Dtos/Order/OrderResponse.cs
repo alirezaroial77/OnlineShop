@@ -1,6 +1,5 @@
 ﻿using OnlineShop.DataLayer.Model;
-
-namespace OnlineShop.Business.Dtos.Ordert;
+namespace OnlineShop.Business.Dtos.order;
 
 public class OrderResponse
 {

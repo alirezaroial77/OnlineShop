@@ -10,6 +10,11 @@ public class OrderItemsServices:IOrderItemsRepository
 {
     private readonly AppDbContext _db;
 
+    public OrderItemsServices(AppDbContext db)
+    {
+        _db = db;
+    }
+
     public IEnumerable<Order_Items> GetAll()
     {
         return _db.OrderItems;
@@ -33,6 +38,12 @@ public class OrderItemsServices:IOrderItemsRepository
         await _db.SaveChangesAsync();
     }
 
+    public async Task EditRange(List<Order_Items> orderItems)
+    {
+        _db.OrderItems.UpdateRange(orderItems);
+        await _db.SaveChangesAsync();
+    }
+
     public async Task Delete(Order_Items orderitems)
     {
         _db.OrderItems.Remove(orderitems);
@@ -47,7 +58,11 @@ public class OrderItemsServices:IOrderItemsRepository
 
     public IQueryable<Order_Items> Where(Expression<Func<Order_Items, bool>> predicate)
     {
-        return _db.OrderItems.Where(predicate);
+        return _db.OrderItems
+            .Include(c=>c.ProductVariant)
+            .ThenInclude(c=>c.Product)
+            .Include(c=>c.ProductVariant.Stock)
+            .Where(predicate);
     }
 
     public async Task<Order_Items?> Find(Expression<Func<Order_Items, bool>> predicate)

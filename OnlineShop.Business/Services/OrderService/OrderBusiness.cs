@@ -1,6 +1,4 @@
-﻿using OnlineShop.Business.Dtos.Ordert;
-using OnlineShop.Business.Services.OrderService.ProductService;
-using OnlineShop.Business.Services.OrderService.StockService;
+﻿using OnlineShop.Business.Dtos.order;
 using OnlineShop.DataLayer.Enums;
 using OnlineShop.DataLayer.Model;
 using OnlineShop.Utility.Price;
@@ -22,8 +20,6 @@ public class OrderBusiness
             {
                 VarientId = item.VariantId,
                 OrderId = Order.Id,
-                ProductVariant = item.ProductVariant,
-                Order = Order,
                 UnitPrice = PriceCalculator.GetTotalPrice(item.ProductVariant.Product.Price, item.ProductVariant.ProductPercent),
                 Quantity = item.Quantity,
                 Status = OrderItemStatus.Pending
@@ -35,6 +31,7 @@ public class OrderBusiness
         Order.TotalPrice = GetSumAmount(orderItems);
         Order.Status = OrderStatus.Pending;
         Order.OrderDate=DateTime.Now;
+        Order.LastUpdate=DateTime.Now;
 
         OrderResponse response = new OrderResponse();
         response.Order = Order;
@@ -43,11 +40,11 @@ public class OrderBusiness
         return response;
     }
 
-    public OrderResponse GetOrderConfirm(Order order)
+    public OrderConfirmResponse GetOrderConfirm(Order order)
     {
         if (order == null) throw new ArgumentException();
 
-        OrderResponse response = new OrderResponse();
+        OrderConfirmResponse response = new ();
         
         order.Status = OrderStatus.Processing;
         order.LastUpdate = DateTime.Now;

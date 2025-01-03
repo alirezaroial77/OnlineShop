@@ -1,5 +1,6 @@
 ﻿using OnlineShop.Business.Dtos.Checkout;
-using OnlineShop.Business.Dtos.Ordert;
+using OnlineShop.Business.Dtos.order;
+using OnlineShop.Business.Services.CartService;
 using OnlineShop.Business.Services.OrderService;
 using OnlineShop.Business.Services.OrderService.ProductService;
 using OnlineShop.Business.Services.TransactionService;
@@ -19,7 +20,7 @@ public class CheckoutBusiness
         }
         CheckOutResponse response;
         ProductBusiness productservice = new ProductBusiness();
-
+        CartBusiness cartService = new CartBusiness();
 
         bool ConfirmProduct = productservice.ConfirmAvailableProducts(request.cartitems, state=>state.ProductVariant.Product.Status!=ProductStatus.Disabled);
         if (!ConfirmProduct)
@@ -38,34 +39,44 @@ public class CheckoutBusiness
             return response = new CheckOutResponse()
             {
                 Status = false,
-                Response = "product is not in stock."
+                Response = "Product is not in stock."
             };
         }
+
+        bool IsAddressComplete = cartService.IsAddressComplete(request.cart);
+
+        if (!IsAddressComplete)
+        {
+            response = new CheckOutResponse()
+            {
+                Status = false,
+                Response = "Address Id Is Empty."
+            };
+            return response;
+        }
+
         response = new CheckOutResponse();
         OrderBusiness orderService = new OrderBusiness();
         TransactionBusiness transactionService = new TransactionBusiness();
 
         OrderResponse GetOrderResponse = orderService.GetOrderItems(request.cartitems, request.cart);
-        Transactions transaction = transactionService.CreateTransaction(request.TransactionRequest);
-
 
         response.Status = true;
         response.Order = GetOrderResponse.Order;
         response.OrderItems = GetOrderResponse.OrderItems;
-        response.Transaction = transaction;
 
         return response;
     }
 
-    public CheckOutResponse CheckoutOrder(CheckoutOrderRequest request)
+    public CheckOutOrderResponse CheckoutOrder(CheckoutOrderRequest request)
     {
-        CheckOutResponse response;
+        CheckOutOrderResponse response;
         ProductBusiness productservice = new ProductBusiness();
 
         bool ConfirmProduct = productservice.ConfirmAvailableProducts(request.OrderItems,state=>state.ProductVariant.Product.Status!=ProductStatus.Disabled);
         if (!ConfirmProduct)
         {
-            return response = new CheckOutResponse()
+            return response = new ()
             {
                 Status = false,
                 Response = "Product Not Available."
@@ -76,7 +87,7 @@ public class CheckoutBusiness
         );
         if (!ConfirmStock)
         {
-            return response = new CheckOutResponse()
+            return response = new ()
             {
                 Status = false,
                 Response = "Product is Not in Stock."
@@ -92,14 +103,13 @@ public class CheckoutBusiness
         OrderBusiness orderService = new OrderBusiness();
 
         Transactions GetTransactionConfirm = transactionService.ChangeStatus(request.Transaction, TransactionStatus.Ok);
-        OrderResponse GetOrderConfirm = orderService.GetOrderConfirm(request.Order);
+        OrderConfirmResponse GetOrderConfirm = orderService.GetOrderConfirm(request.Order);
         
-        response = new CheckOutResponse()
+        response = new ()
         {
             Status = true,
             Transaction =GetTransactionConfirm,
             Order = GetOrderConfirm.Order,
-            OrderItems = GetOrderConfirm.OrderItems,
             Stock = GetStock
         };
 

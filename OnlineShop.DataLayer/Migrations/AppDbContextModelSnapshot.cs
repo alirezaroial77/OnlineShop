@@ -335,7 +335,6 @@ namespace OnlineShop.DataLayer.Migrations
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Order", b =>
                 {
                     b.Property<string>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("AddressId")
@@ -392,18 +391,15 @@ namespace OnlineShop.DataLayer.Migrations
                     b.Property<double>("UnitPrice")
                         .HasColumnType("float");
 
-                    b.Property<string>("VariantId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.Property<string>("VarientId")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("OrderId");
 
-                    b.HasIndex("VariantId");
+                    b.HasIndex("VarientId");
 
                     b.ToTable("OrderItems");
                 });
@@ -551,7 +547,6 @@ namespace OnlineShop.DataLayer.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("UserWalletId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
@@ -723,14 +718,16 @@ namespace OnlineShop.DataLayer.Migrations
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Order_Items", b =>
                 {
                     b.HasOne("OnlineShop.DataLayer.Model.Order", "Order")
-                        .WithMany()
+                        .WithMany("OrderItems")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("OnlineShop.DataLayer.Model.Product_Variant", "ProductVariant")
                         .WithMany()
-                        .HasForeignKey("VariantId");
+                        .HasForeignKey("VarientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Order");
 
@@ -786,9 +783,7 @@ namespace OnlineShop.DataLayer.Migrations
 
                     b.HasOne("OnlineShop.DataLayer.Model.UserWallet", "UserWallet")
                         .WithMany()
-                        .HasForeignKey("UserWalletId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("UserWalletId");
 
                     b.Navigation("UserWallet");
 
@@ -804,6 +799,11 @@ namespace OnlineShop.DataLayer.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("OnlineShop.DataLayer.Model.Order", b =>
+                {
+                    b.Navigation("OrderItems");
                 });
 #pragma warning restore 612, 618
         }

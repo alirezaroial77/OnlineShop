@@ -21,7 +21,7 @@ namespace OnlineShop.DataLayer.Model
         public Order Order { get; set; }
         public string OrderId { get; set; }
         [ValidateNever]
-        [ForeignKey("VariantId")]
+        [ForeignKey("VarientId")]
         public Product_Variant ProductVariant { get; set; }
         public string VarientId { get; set; } 
         public OrderItemStatus Status { get; set; }

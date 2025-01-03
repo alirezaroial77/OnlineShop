@@ -25,5 +25,6 @@ namespace OnlineShop.DataLayer.Model
         [ForeignKey("StockId")]
         public Stock? Stock { get; set; }
         public string? StockId { get; set; }
+        public List<ProductImages> ListImages { get; set; }
     }
 }

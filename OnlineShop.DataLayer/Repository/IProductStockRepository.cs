@@ -7,6 +7,7 @@ public interface IProductStockRepository
 {
     public Task Add(Stock stock);
     public Task Edit(Stock stock);
+    public Task EditRange(List<Stock> stocks);
     public Task Delete(Stock stock);
     public Task<bool> Any(Expression<Func<Stock, bool>> predicate);
     public IQueryable<Stock> Where(Expression<Func<Stock, bool>> predicate);

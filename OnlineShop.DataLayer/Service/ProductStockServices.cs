@@ -27,6 +27,12 @@ public class ProductStockServices : IProductStockRepository
         await _db.SaveChangesAsync();
     }
 
+    public async Task EditRange(List<Stock> stocks)
+    {
+        _db.Stocks.UpdateRange(stocks);
+        await _db.SaveChangesAsync();
+    }
+
     public async Task Delete(Stock stock)
     {
         _db.Stocks.Remove(stock);

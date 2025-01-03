@@ -40,7 +40,7 @@ public class OrdersServices:IOrderRepository
 
     public IQueryable<Order> Where(Expression<Func<Order, bool>> predicate)
     {
-        return _db.Orders.Where(predicate);
+        return _db.Orders.Include(c=>c.Transaction).Include(c=>c.OrderItems).Where(predicate);
     }
 
     public async Task<Order?> Find(Expression<Func<Order, bool>> predicate)

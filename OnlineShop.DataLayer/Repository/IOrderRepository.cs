@@ -1,5 +1,6 @@
 ﻿using OnlineShop.DataLayer.Model;
 using System.Linq.Expressions;
+using OnlineShop.DataLayer.ViewModels;
 
 namespace OnlineShop.DataLayer.Repository;
 

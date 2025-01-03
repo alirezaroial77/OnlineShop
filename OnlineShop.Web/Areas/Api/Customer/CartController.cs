@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -7,14 +6,12 @@ using OnlineShop.Business.Dtos.Cart.Add;
 using OnlineShop.Business.Dtos.Cart.Remove;
 using OnlineShop.Business.Dtos.Cart.Update;
 using OnlineShop.Business.Services.CartService;
-using OnlineShop.Business.Services.OrderService.ProductService;
+using OnlineShop.DataLayer.Enums;
 using OnlineShop.DataLayer.Model;
 using OnlineShop.DataLayer.Repository;
-using OnlineShop.DataLayer.Service;
 using OnlineShop.DataLayer.ViewModels;
 using OnlineShop.Utility.Roles;
 using OnlineShop.Web.DTO.Cart;
-using OnlineShop.Web.Identity;
 
 namespace OnlineShop.Web.Areas.Api.Customer
 {
@@ -24,13 +21,15 @@ namespace OnlineShop.Web.Areas.Api.Customer
     public class CartController : ControllerBase
     {
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly IAddressRepository _addressRepository;
         private readonly ICartsRepository _carts;
         private readonly ICartItemsRepository _cartItems;
         private readonly IProductVariantRepository _productVariantRepository;
 
-        public CartController(UserManager<IdentityUser> userManager, ICartsRepository carts, ICartItemsRepository cartItems, IProductVariantRepository productVariantRepository)
+        public CartController(UserManager<IdentityUser> userManager, IAddressRepository addressRepository, ICartsRepository carts, ICartItemsRepository cartItems, IProductVariantRepository productVariantRepository)
         {
             _userManager = userManager;
+            _addressRepository = addressRepository;
             _carts = carts;
             _cartItems = cartItems;
             _productVariantRepository = productVariantRepository;
@@ -213,6 +212,68 @@ namespace OnlineShop.Web.Areas.Api.Customer
             }
 
             await _cartItems.Edit(getCartitem);
+
+            return Ok();
+        }
+        [HttpPatch("UpdateCartAddress")]
+        public async Task<IActionResult> UpdateCartAddress(UpdateAddressRequest? request)
+        {
+
+            if (request == null)
+            {
+                return BadRequest("Request Is Null.");
+            }
+
+            var getUser = await _userManager.GetUserAsync(User);
+
+            if (getUser == null)
+            {
+                return Unauthorized();
+            }
+
+            var getAddress = await _addressRepository
+                .Where(c=>c.UserId==getUser.Id)
+                .Where(c=>c.Status==AddressStatus.Active)
+                .FirstOrDefaultAsync(c => c.Id == request.AddressId);
+
+            if (getAddress == null)
+            {
+                return NotFound("Address Not Found.");
+            }
+
+            var getCart =await _carts.Find(c => c.UserId == getUser.Id);
+            
+            if (getCart == null)
+            {
+                return NotFound("Cart Not Found.");
+            }
+
+            getCart.AddressId = getAddress.Id;
+
+            await _carts.Edit(getCart);
+
+            return Ok();
+        }
+        [HttpPatch("RemoveCartAddress")]
+        public async Task<IActionResult> RemoveCartAddress()
+        {
+            var getUser = await _userManager.GetUserAsync(User);
+
+            if (getUser == null)
+            {
+                return Unauthorized();
+            }
+
+            var getCart = await _carts.Find(c => c.UserId == getUser.Id);
+
+            if (getCart == null)
+            {
+                return NotFound("Cart Not Found.");
+            }
+
+            getCart.AddressId = null;
+
+            await _carts.Edit(getCart);
 
             return Ok();
         }

@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using Newtonsoft.Json;
 using OnlineShop.DataLayer.Enums;
 
 namespace OnlineShop.DataLayer.Model
@@ -14,8 +15,7 @@ namespace OnlineShop.DataLayer.Model
     public class Order
     {
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public string Id { get; set; }
+        public string Id { get; set; } = Guid.NewGuid().ToString();
         [ValidateNever]
         [ForeignKey("UserId")]
         public IdentityUser User { get; set; }
@@ -32,5 +32,7 @@ namespace OnlineShop.DataLayer.Model
         public DateTime OrderDate { get; set; }
         public DateTime LastUpdate { get; set; }
         public double TotalPrice { get; set; }
+
+        public List<Order_Items> OrderItems { get; set; }
     }
 }

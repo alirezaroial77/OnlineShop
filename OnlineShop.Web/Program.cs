@@ -6,14 +6,19 @@ using OnlineShop.DataLayer.Repository;
 using OnlineShop.DataLayer.Service;
 using OnlineShop.Utility.EmailSender;
 using OnlineShop.Web.Identity;
-using Parbad.Builder;
-using Parbad.Gateway.ParbadVirtual;
+using Microsoft.CodeAnalysis.Options;
+using Newtonsoft.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddNewtonsoftJson(option =>
+    {
+        option.SerializerSettings.ReferenceLoopHandling = ReferenceLoopHandling.Ignore;
+    });
 builder.Services.AddRazorPages();
+
 
 builder.Services.AddDbContext<AppDbContext>(
     options =>
@@ -28,13 +33,6 @@ builder.Services.ConfigureApplicationCookie(option =>
     option.LoginPath = $"/Identity/Account/Login";
     option.LogoutPath = $"/Identity/Account/Logout";
     option.AccessDeniedPath = $"/Identity/Account/AccessDenied";
-});
-builder.Services.AddParbad().ConfigureGateways(gateway =>
-{
-    gateway.AddParbadVirtual();
-}).ConfigureStorage(storage =>
-{
-    storage.UseMemoryCache();
 });
 
 //Services
@@ -58,8 +56,6 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(options => options.Sign
 
 builder.Services.AddHostedService<RoleSeeder>();
 
-
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -69,6 +65,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

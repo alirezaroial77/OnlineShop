@@ -5,7 +5,7 @@ using OnlineShop.DataLayer.Model;
 
 namespace OnlineShop.Business.Services.TransactionService;
 
-internal class TransactionBusiness
+public class TransactionBusiness
 //TODO:CreateDirectTransaction,CreateWalletTransaction,CreateWalletRechargeTransaction,ChangeStatusTransaction
 {
     /// <summary>
@@ -15,6 +15,7 @@ internal class TransactionBusiness
     {
         return new Transactions()
         {
+            Id =Guid.NewGuid().ToString(),
             UserId = request.UserId,
             Authority = request.Authority,
             RefId = request.RefId,

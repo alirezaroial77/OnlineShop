@@ -7,6 +7,5 @@ public class CheckOutCartRequest
 {
     public Carts cart { get; set; }
     public List<Cart_items> cartitems { get; set; }
-    public TransactionRequest TransactionRequest { get; set; }
 
 }

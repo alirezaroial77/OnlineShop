@@ -117,9 +117,11 @@ public class CartBusiness
 
         response.Status = true;
         response.CartItems = request.CartItem;
-        
+
 
         return response;
     }
+
+    public bool IsAddressComplete(Carts cart) => cart.AddressId != null;
 
 }

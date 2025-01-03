@@ -28,5 +28,6 @@ namespace OnlineShop.DataLayer.Model
         public DateTime CreateAt { get; set; }
         public DateTime UpdateAt { get; set; }
         public ProductStatus Status { get; set; }
+
     }
 }
