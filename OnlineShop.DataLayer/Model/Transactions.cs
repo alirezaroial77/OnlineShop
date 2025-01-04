@@ -20,10 +20,6 @@ namespace OnlineShop.DataLayer.Model
         public PaymentMethods PaymentMethods { get; set; }
         public TransactionTypes Types { get; set; }
         public TransactionStatus Status { get; set; }
-        public string? UserWalletId { get; set; }
-        [ValidateNever]
-        [ForeignKey("UserWalletId")]
-        public UserWallet? UserWallet { get; set; }
         public string UserId { get; set; }
         [ValidateNever]
         [ForeignKey("UserId")]

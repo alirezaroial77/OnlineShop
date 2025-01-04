@@ -18,7 +18,6 @@ namespace OnlineShop.DataLayer.Context
         public DbSet<Order> Orders { get; set; }
         public DbSet<Order_Items> OrderItems { get; set; }
         public DbSet<Transactions> Transactions { get; set; }
-        public DbSet<UserWallet> UserWallets { get; set; }
         public DbSet<Address> Addresses { get; set; }
         public DbSet<Carts> Carts { get; set; }
         public DbSet<Cart_items> CartItems { get; set; }

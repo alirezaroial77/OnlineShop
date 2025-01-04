@@ -48,7 +48,6 @@ builder.Services.AddScoped<IProductImagesRepository, ProductImagesServices>();
 builder.Services.AddScoped<IProductStockRepository, ProductStockServices>();
 builder.Services.AddScoped<IProductVariantRepository, ProductVariantServices>();
 builder.Services.AddScoped<ITransactionRepository, TransactionsServices>();
-builder.Services.AddScoped<IUserWalletsRepository, UserWalletsServices>();
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddEntityFrameworkStores<AppDbContext>()

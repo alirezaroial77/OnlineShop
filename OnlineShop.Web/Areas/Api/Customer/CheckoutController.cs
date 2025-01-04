@@ -19,6 +19,7 @@ namespace OnlineShop.Web.Areas.Api.Customer
     public class CheckoutController : ControllerBase
     {
         private readonly UserManager<IdentityUser> _userManager;
+        private object _locker = new();
         private readonly IProductStockRepository _productStockRepository;
         private readonly ICartsRepository _cartsRepository;
         private readonly ICartItemsRepository _cartItemsRepository;
@@ -99,6 +100,7 @@ namespace OnlineShop.Web.Areas.Api.Customer
 
         public async Task<IActionResult> CheckoutOrder(CheckoutRequest? request)
         {
+            Monitor.Enter(_locker);
             if (request == null)
             {
                 return BadRequest("Request Is empty.");
@@ -143,6 +145,11 @@ namespace OnlineShop.Web.Areas.Api.Customer
             if (getCheckoutRequest.Stock.Count > 0)
             {
                 await _productStockRepository.EditRange(getCheckoutRequest.Stock);
+            }
+
+            if (Monitor.IsEntered(_locker))
+            {
+                Monitor.Exit(_locker);
             }
 
             return Ok();

@@ -546,14 +546,9 @@ namespace OnlineShop.DataLayer.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("UserWalletId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("Id");
 
                     b.HasIndex("UserId");
-
-                    b.HasIndex("UserWalletId");
 
                     b.ToTable("Transactions");
                 });
@@ -748,7 +743,7 @@ namespace OnlineShop.DataLayer.Migrations
             modelBuilder.Entity("OnlineShop.DataLayer.Model.ProductImages", b =>
                 {
                     b.HasOne("OnlineShop.DataLayer.Model.Product_Variant", "ProductVariant")
-                        .WithMany()
+                        .WithMany("ListImages")
                         .HasForeignKey("ProductVariantId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -759,7 +754,7 @@ namespace OnlineShop.DataLayer.Migrations
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Product_Variant", b =>
                 {
                     b.HasOne("OnlineShop.DataLayer.Model.Product", "Product")
-                        .WithMany()
+                        .WithMany("ProductVariantList")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -781,12 +776,6 @@ namespace OnlineShop.DataLayer.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("OnlineShop.DataLayer.Model.UserWallet", "UserWallet")
-                        .WithMany()
-                        .HasForeignKey("UserWalletId");
-
-                    b.Navigation("UserWallet");
-
                     b.Navigation("user");
                 });
 
@@ -804,6 +793,16 @@ namespace OnlineShop.DataLayer.Migrations
             modelBuilder.Entity("OnlineShop.DataLayer.Model.Order", b =>
                 {
                     b.Navigation("OrderItems");
+                });
+
+            modelBuilder.Entity("OnlineShop.DataLayer.Model.Product", b =>
+                {
+                    b.Navigation("ProductVariantList");
+                });
+
+            modelBuilder.Entity("OnlineShop.DataLayer.Model.Product_Variant", b =>
+                {
+                    b.Navigation("ListImages");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,5 +1,4 @@
 ﻿using OnlineShop.Business.Dtos.Transaction;
-using OnlineShop.Business.Services.WalletService;
 using OnlineShop.DataLayer.Enums;
 using OnlineShop.DataLayer.Model;
 
@@ -36,47 +35,5 @@ public class TransactionBusiness
         return transaction;
     }
 
-    /// <summary>
-    /// ساخت تراکنش واریز به کیف پول
-    /// </summary>
-    public Transactions Deposit(UserWallet wallet, double Amount)
-    {
-        Transactions transaction = new Transactions()
-        {
-            UserId = wallet.UserId,
-            UserWalletId = wallet.Id,
-            Amount = Amount,
-            CreateDate = DateTime.Now,
-            UpdateDate = DateTime.Now,
-            Types = TransactionTypes.Deposit,
-            PaymentMethods = PaymentMethods.Wallet,
-            Status = TransactionStatus.Ok
-        };
-        return transaction;
-    }
-    /// <summary>
-    /// ساخت تراکنش برداشت از کیف پول
-    /// </summary>
-    public Transactions Withdrawal(UserWallet wallet, double Amount)
-    {
-        WalletBusiness walletBusiness = new WalletBusiness();
-        Transactions transaction = new Transactions()
-        {
-            UserId = wallet.UserId,
-            UserWalletId = wallet.Id,
-            Amount = Amount,
-            CreateDate = DateTime.Now,
-            UpdateDate = DateTime.Now,
-            Types = TransactionTypes.Withdrawal,
-            PaymentMethods = PaymentMethods.Wallet,
-        };
-
-        if (walletBusiness.IsValid(wallet, Amount))
-        {
-            transaction.Status = TransactionStatus.Ok;
-        }
-
-        return transaction;
-    }
 
 }
