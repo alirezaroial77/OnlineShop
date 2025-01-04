@@ -15,6 +15,11 @@ namespace OnlineShop.Web.Areas.Api.Admin
         private readonly UserManager<IdentityUser> _userManager;
         private readonly ICategoryRepository _categoryRepository;
 
+        public CategoryController(UserManager<IdentityUser> userManager, ICategoryRepository categoryRepository)
+        {
+            _userManager = userManager;
+            _categoryRepository = categoryRepository;
+        }
         [HttpGet("GetCategories")]
         public async Task<IActionResult> GetCategories()
         {
@@ -24,7 +29,7 @@ namespace OnlineShop.Web.Areas.Api.Admin
                 return Unauthorized();
             }
 
-            var GetAll = _categoryRepository.GetAll();
+            var GetAll = _categoryRepository.GetAll().ToList();
 
             return Ok(GetAll);
 

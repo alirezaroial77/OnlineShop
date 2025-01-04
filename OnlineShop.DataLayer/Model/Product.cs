@@ -28,7 +28,7 @@ namespace OnlineShop.DataLayer.Model
         public DateTime CreateAt { get; set; }
         public DateTime UpdateAt { get; set; }
         public ProductStatus Status { get; set; }
-
+        [ValidateNever]
         public List<Product_Variant> ProductVariantList { get; set; }
 
     }

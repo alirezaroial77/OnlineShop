@@ -1,183 +1,180 @@
-﻿@{
-    ViewData["Title"] = "Product";
-}
-<div class="container mt-4">
-    <h1>Product Management</h1>
-    <!-- Button to open Add Product Modal -->
-    <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addProductModal">
-        Add Product
-    </button>
+﻿    <!-- دکمه افزودن محصول -->
+<button id="addProductButton" class="btn btn-primary">افزودن محصول</button>
 
-    <!-- Modal for Adding Product -->
-    <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="addProductModalLabel">Add Product</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="addProductForm">
-                        <!-- Product Details -->
-                        <div class="mb-3">
-                            <label for="productName" class="form-label">Product Name</label>
-                            <input type="text" class="form-control" id="productName" name="productName" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="productDescription" class="form-label">Description</label>
-                            <textarea class="form-control" id="productDescription" name="productDescription" rows="3"></textarea>
-                        </div>
-                        <div class="mb-3">
-                            <label for="productPrice" class="form-label">Price</label>
-                            <input type="number" class="form-control" id="productPrice" name="productPrice" required>
-                        </div>
-
-                        <!-- Variants Table -->
-                        <h5>Variants</h5>
-                        <table class="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Price Adjustment</th>
-                                    <th>Images</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="variantTable">
-                                <!-- Dynamically Added Rows -->
-                            </tbody>
-                        </table>
-                        <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#addVariantModal">
-                            Add Variant
-                        </button>
-
-                        <!-- Stock Section -->
-                        <div class="form-check mt-3">
-                            <input class="form-check-input" type="checkbox" id="enableStock">
-                            <label class="form-check-label" for="enableStock">Enable Stock</label>
-                        </div>
-                        <div id="stockSection" class="mt-3" style="display: none;">
-                            <label for="stockQuantity" class="form-label">Stock Quantity</label>
-                            <input type="number" class="form-control" id="stockQuantity" name="stockQuantity">
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary" form="addProductForm">Save Product</button>
-                </div>
+<!-- Modal افزودن محصول -->
+<div class="modal fade" id="addProductModal" tabindex="-1" role="dialog" aria-labelledby="addProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addProductModalLabel">افزودن محصول</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
-        </div>
-    </div>
-
-    <!-- Modal for Adding Variant -->
-    <div class="modal fade" id="addVariantModal" tabindex="-1" aria-labelledby="addVariantModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="addVariantModalLabel">Add Variant</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="addVariantForm">
-                        <div class="mb-3">
-                            <label for="variantName" class="form-label">Variant Name</label>
-                            <input type="text" class="form-control" id="variantName" name="variantName" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="variantPrice" class="form-label">Price Adjustment</label>
-                            <input type="number" class="form-control" id="variantPrice" name="variantPrice">
-                        </div>
-                        <div class="mb-3">
-                            <label for="variantImages" class="form-label">Images (URLs)</label>
-                            <textarea class="form-control" id="variantImages" name="variantImages" rows="3"></textarea>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary" form="addVariantForm">Add Variant</button>
-                </div>
+            <div class="modal-body">
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label for="productName">نام محصول</label>
+                        <input type="text" class="form-control" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productTitle">عنوان محصول</label>
+                        <input type="text" class="form-control" id="productTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">دسته‌بندی</label>
+                        <select class="form-control" id="productCategory" required>
+                            <!-- Categories will be populated here -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">توضیحات</label>
+                        <textarea class="form-control" id="productDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">قیمت</label>
+                        <input type="number" class="form-control" id="productPrice" required>
+                    </div>
+                    <button type="button" id="addVariantButton" class="btn btn-secondary">افزودن variant</button>
+                    <div id="variantList">
+                        <!-- Variants will be listed here -->
+                    </div>
+                    <button type="submit" class="btn btn-primary">ذخیره محصول</button>
+                </form>
             </div>
         </div>
     </div>
 </div>
 
-@section Scripts
+<!-- Modal افزودن variant -->
+<div class="modal fade" id="addVariantModal" tabindex="-1" role="dialog" aria-labelledby="addVariantModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addVariantModalLabel">افزودن variant</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addVariantForm">
+                    <div class="form-group">
+                        <label for="variantName">نام variant</label>
+                        <input type="text" class="form-control" id="variantName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="variantImages">آدرس عکس‌ها</label>
+                        <textarea class="form-control" id="variantImages" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="variantStock">مقدار انبار</label>
+                        <input type="number" class="form-control" id="variantStock" min="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">ذخیره variant</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- اسکریپت‌های شما -->
+    @section Scripts
     {
     <script>
-        // Toggle Stock Section
-        document.getElementById('enableStock').addEventListener('change',
-            function () {
-                const stockSection = document.getElementById('stockSection');
-                stockSection.style.display = this.checked ? 'block' : 'none';
+        $(document).ready(function () {
+            var variants = [];
+
+            // AJAX برای گرفتن دسته‌بندی‌ها
+            $.ajax({
+                url: '/api/category/getCategories',
+                type: 'GET',
+                success: function (response) {
+                    var categories = response;
+                    var productCategory = $('#productCategory');
+                    categories.forEach(function (category) {
+                        // تابع بازگشتی برای ساختاردهی دسته‌بندی‌ها به صورت سلسله‌مراتبی
+                        function addCategoryOptions(category, prefix = '') {
+                            var optionText = prefix + category.categoryName;
+                            productCategory.append('<option value="' + category.id + '">' + optionText + '</option>');
+                            if (category.children) {
+                                category.children.forEach(function (child) {
+                                    addCategoryOptions(child, prefix + category.name + '/');
+                                });
+                            }
+                        }
+                        addCategoryOptions(category);
+                    });
+                },
+                error: function (error) {
+                    console.log('خطا در گرفتن دسته‌بندی‌ها');
+                }
             });
 
-        // Add Product via AJAX
-        document.getElementById('addProductForm').addEventListener('submit',
-            function (e) {
-                e.preventDefault();
+            $('#addProductButton').click(function () {
+                $('#addProductModal').modal('show');
+            });
 
-                const productName = document.getElementById('productName').value;
-                const productDescription = document.getElementById('productDescription').value;
-                const productPrice = document.getElementById('productPrice').value;
-                const enableStock = document.getElementById('enableStock').checked;
-                const stockQuantity = enableStock ? document.getElementById('stockQuantity').value : null;
+            $('#addVariantButton').click(function () {
+                $('#addVariantModal').modal('show');
+            });
 
-                const variants = [];
-                document.querySelectorAll('#variantTable tr').forEach(row => {
-                    const name = row.cells[0].innerText;
-                    const price = row.cells[1].innerText;
-                    const images = row.cells[2].innerText;
-                    variants.push({ name, price, images });
-                });
+            $('#addVariantForm').submit(function (event) {
+                event.preventDefault();
 
-                const data = {
-                    productName,
-                    productDescription,
-                    productPrice,
-                    enableStock,
-                    stockQuantity,
-                    variants
+                var variantData = {
+                    name: $('#variantName').val(),
+                    images: $('#variantImages').val().split('\n'),
+                    stock: $('#variantStock').val()
                 };
 
-                fetch('/api/Admin/Product/AddProduct',
-                    {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(data)
-                    })
-                    .then(response => response.json())
-                    .then(result => {
-                        if (result.success) {
-                            alert('Product added successfully!');
-                            location.reload();
-                        } else {
-                            alert('Error: ' + result.message);
-                        }
-                    })
-                    .catch(err => console.error('Error:', err));
+                variants.push(variantData);
+                $('#variantList').append('<p>Variant: ' + variantData.name + '</p>');
+                $('#addVariantModal').modal('hide');
             });
 
-        // Add Variant to Table
-        document.getElementById('addVariantForm').addEventListener('submit',
-            function (e) {
-                e.preventDefault();
-                const name = document.getElementById('variantName').value;
-                const price = document.getElementById('variantPrice').value;
-                const images = document.getElementById('variantImages').value;
+            $('#addProductForm').submit(function (event) {
+                event.preventDefault();
 
-                const row = `
-                        <tr>
-                            <td>${name}</td>
-                            <td>${price}</td>
-                            <td>${images}</td>
-                            <td><button class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">Remove</button></td>
-                        </tr>`;
-                document.getElementById('variantTable').insertAdjacentHTML('beforeend', row);
+                var productData = {
+                    categoryId: $('#productCategory').val(),
+                    name: $('#productName').val(),
+                    title: $('#productTitle').val(),
+                    description: $('#productDescription').val(),
+                    price: $('#productPrice').val(),
+                    createAt: new Date(),
+                    updateAt: new Date(),
+                    status: 1 // وضعیت پیش‌فرض
+                };
 
-                document.getElementById('addVariantForm').reset();
-                bootstrap.Modal.getInstance(document.getElementById('addVariantModal')).hide();
+                $.ajax({
+                    url: '/api/admin/addProduct',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(productData),
+                    success: function (response) {
+                        var productId = response.id;
+                        variants.forEach(function (variant) {
+                            variant.productId = productId;
+                            $.ajax({
+                                url: '/api/admin/addVariant',
+                                type: 'POST',
+                                contentType: 'application/json',
+                                data: JSON.stringify(variant),
+                                success: function (response) {
+                                    console.log('variant added');
+                                },
+                                error: function (error) {
+                                    console.log('error adding variant');
+                                }
+                            });
+                        });
+                        alert('محصول با موفقیت اضافه شد');
+                        $('#addProductModal').modal('hide');
+                    },
+                    error: function (error) {
+                        alert('خطا در افزودن محصول');
+                    }
+                });
             });
+        });
     </script>
-}
+    }
